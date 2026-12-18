@@ -48,6 +48,11 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-event
 /* ---------- home */
 .home-craft { animation: craft-float 7s ease-in-out 3s infinite; }
 .home-credit { opacity: .7; letter-spacing: .04em; }
+/* the Moon is larger than its box: fade the box's inner edge so no straight cut shows beside the words */
+@media (min-width: 761px) {
+  .home-moon { -webkit-mask-image: linear-gradient(to right, transparent, #000 26%); mask-image: linear-gradient(to right, transparent, #000 26%); }
+  :root[dir='rtl'] .home-moon { -webkit-mask-image: linear-gradient(to left, transparent, #000 26%); mask-image: linear-gradient(to left, transparent, #000 26%); }
+}
 
 /* ---------- launch: a scrim under the words so they never sit on bright craters */
 .launch::after { content: ''; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(4, 7, 15, .92), rgba(4, 7, 15, .55) 45%, transparent); }
