@@ -1,0 +1,63 @@
+/* =====================================================================================================================
+   SHADOWTRACE v6: mission-archive polish. Loaded last; overrides v5.
+   Type: the IBM Plex family (serif for titles, sans for reading, mono for data; Plex Sans Arabic was already the Arabic face).
+   Colour: the violet accent had no scientific meaning, so its role goes to lunar dust (regolith) and text; every other hue
+   keeps its meaning from tokens.css. No glows on buttons.
+   ===================================================================================================================== */
+:root {
+  --f-serif: 'IBM Plex Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+  --f-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --violet: #8E877B; --violet-hi: #CFC8BC;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+:root[lang='ar'] { --f-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif; --f-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace; }
+
+/* atmosphere: one cold light from the upper right, then deep space; a faint film grain over everything */
+body { background: radial-gradient(110% 70% at 85% -15%, rgba(40, 104, 178, .14), transparent 62%), var(--bg-0); background-attachment: fixed; }
+body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- type */
+.display { font-family: var(--f-serif); font-weight: 300; letter-spacing: -.015em; line-height: 1.02; }
+.display.xl { font-size: clamp(46px, 6.6vw, 100px); line-height: .96; letter-spacing: -.025em; }
+:root[lang='ar'] .display { font-family: var(--f-sans); font-weight: 400; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w > span { display: inline-block; will-change: transform; }
+.eyebrow { color: var(--violet-hi); font-size: 11.5px; letter-spacing: .3em; display: flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: .6; flex: none; }
+:root[lang='ar'] .eyebrow { letter-spacing: 0; }
+.lead { opacity: .8; }
+
+/* ---------- buttons: no glow; the arrow travels on hover */
+.btn-primary { box-shadow: none; border-radius: var(--r-pill); letter-spacing: .02em; }
+.btn-primary svg { transition: transform .5s var(--ease-out); }
+.btn-primary:hover svg { transform: translateX(5px); }
+:root[dir='rtl'] .btn-primary:hover svg { transform: translateX(-5px) scaleX(-1); }
+.btn-primary:active { transform: scale(.98); }
+
+/* ---------- header: fewer controls (Basic / Expert lives in the menu) */
+.top .settings .mode-seg { display: none; }
+.top { background: rgba(8, 13, 27, .62); }
+.journey li.on .jn { background: var(--white); color: var(--bg-0); border-color: var(--white); }
+
+/* ---------- the terminator: shadow with a thin sunlit edge, swept off the screen on every stage change */
+.terminator { position: fixed; inset: 0 -60vw 0 -60vw; z-index: 35; pointer-events: none; visibility: hidden;
+  background: linear-gradient(90deg, transparent 0, rgba(217, 179, 108, .16) 4%, var(--bg-0) 9%, var(--bg-0) 91%, rgba(217, 179, 108, .16) 96%, transparent 100%); }
+
+/* ---------- home */
+.home-craft { animation: craft-float 7s ease-in-out 3s infinite; }
+.home-credit { opacity: .7; letter-spacing: .04em; }
+
+/* ---------- launch: a scrim under the words so they never sit on bright craters */
+.launch::after { content: ''; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(4, 7, 15, .92), rgba(4, 7, 15, .55) 45%, transparent); }
+.launch-bar i { background: var(--sun); }
+
+/* ---------- decision */
+.three .ring-fg { stroke: var(--white); }
+.verdict-band .v4-word { font-family: var(--f-serif); font-weight: 300; }
+:root[lang='ar'] .verdict-band .v4-word { font-family: var(--f-sans); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary svg { transition: none; }
+}

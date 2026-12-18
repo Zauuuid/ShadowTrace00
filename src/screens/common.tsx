@@ -23,11 +23,17 @@ export function CraftImage({ id, view = 'perspective', className, eager }: { id:
   );
 }
 
+/** A sentence split by word for the rising-mask reveal (never by letter, so Arabic stays joined). */
+export function Words({ text }: { text: string }) {
+  const parts = text.split(' ');
+  return <>{parts.map((w, i) => <span key={i}><span className="w"><span>{w}</span></span>{i < parts.length - 1 ? ' ' : null}</span>)}</>;
+}
+
 export function ScreenHead({ kicker, title, lead, children }: { kicker: string; title: string; lead?: string; children?: ReactNode }) {
   return (
     <header className="screen-head">
       <p className="eyebrow mono">{kicker}</p>
-      <h1 className="display">{title}</h1>
+      <h1 className="display"><Words text={title} /></h1>
       {lead ? <p className="lead">{lead}</p> : null}
       {children}
     </header>

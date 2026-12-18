@@ -291,7 +291,7 @@ export function Globe({ data, markers = [], onPick, layers, suitMonth, sun, view
         const lift = Math.min(0.9, span / 120) * Math.sin(Math.PI * e);
         cur.dist = fly.from.dist + (fly.to.dist - fly.from.dist) * e + lift;
         if (x >= 1) { fly = null; ctl.onView?.({ ...cur }); }
-      } else if (ctl.auto && !reduced) cur.lon += dt * 3;
+      } else if (ctl.auto) cur.lon += dt * (reduced ? 0.6 : 3); // never frozen: reduced motion only slows it
       group.rotation.set(cur.lat * D, (-90 - cur.lon) * D, 0, 'XYZ');
       camera.position.set(0, 0, cur.dist);
       camera.lookAt(0, 0, 0);
