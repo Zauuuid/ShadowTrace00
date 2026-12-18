@@ -2,7 +2,8 @@
  * Shell: header (brand, journey progress with the selected spacecraft always visible, settings, menu) and the
  * screens of the mission journey. Routes: #/<lang>/<page> (e.g. #/ar/landing). Shared links #m=… open on the decision.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useStageMotion } from './motion/motion';
 import { resetPlannerData, usePlannerData } from './data/data';
 import { useAnalysis } from './hooks/useAnalysis';
 import { Methods } from './methods/Methods';
@@ -70,9 +71,12 @@ export function App() {
   const [drawer, setDrawer] = useState(false);
   const [menu, setMenu] = useState(false);
   const immersive = page === 'home' || page === 'launch';
+  const root = useRef<HTMLDivElement>(null);
+  useStageMotion(root, page, !!ready);
 
   return (
-    <div className={`app page-${page}${immersive ? ' immersive' : ''}`}>
+    <div className={`app page-${page}${immersive ? ' immersive' : ''}`} ref={root}>
+      <div className="terminator" aria-hidden="true" />
       <a className="skip-link" href="#main">{t('h.start')}</a>
       <Header onMenu={() => setMenu(true)} onSources={() => setDrawer(true)} />
       {data instanceof Error ? (
